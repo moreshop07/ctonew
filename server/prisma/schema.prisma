@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Headwear {
+  id            String @id @default(cuid())
+  labelEn       String
+  labelZh       String
+  visualCue     String?
+  paletteHint   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sceneCombos SceneCombo[]
+
+  @@map("headwear")
+}
+
+model Profession {
+  id            String @id @default(cuid())
+  labelEn       String
+  labelZh       String
+  visualCue     String?
+  paletteHint   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sceneCombos SceneCombo[]
+
+  @@map("profession")
+}
+
+model ActionScene {
+  id            String @id @default(cuid())
+  labelEn       String
+  labelZh       String
+  visualCue     String?
+  paletteHint   String?
+  promptFragment String?
+  setting       String?
+  props         String?
+  mood          String?
+  motion        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sceneCombos SceneCombo[]
+
+  @@map("action_scene")
+}
+
+model SceneCombo {
+  id              String @id @default(cuid())
+  headwearId      String
+  professionId    String
+  actionSceneId   String
+  titleEn         String
+  titleZh         String
+  miniStoryEn     String?
+  miniStoryZh     String?
+  promptEn        String?
+  promptZh        String?
+  visualCue       String?
+  paletteHint     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  headwear          Headwear            @relation(fields: [headwearId], references: [id])
+  profession        Profession          @relation(fields: [professionId], references: [id])
+  actionScene       ActionScene         @relation(fields: [actionSceneId], references: [id])
+  storyBeats        SceneComboStoryBeat[]
+  generationJobs    GenerationJob[]
+
+  @@unique([headwearId, professionId, actionSceneId])
+  @@map("scene_combo")
+}
+
+model SceneComboStoryBeat {
+  id          String @id @default(cuid())
+  sceneComboId String
+  beatNumber  Int
+  contentEn   String
+  contentZh   String
+  cueType     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sceneCombo SceneCombo @relation(fields: [sceneComboId], references: [id])
+
+  @@unique([sceneComboId, beatNumber])
+  @@map("scene_combo_story_beat")
+}
+
+model GenerationJob {
+  id              String @id @default(cuid())
+  sceneComboId    String
+  status          String @default("queued") // queued, processing, completed, failed
+  errorMessage    String?
+  soraJobId       String?
+  totalPrompts    Int @default(8)
+  completedCount  Int @default(0)
+  metadata        String? // JSON metadata
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  sceneCombo      SceneCombo @relation(fields: [sceneComboId], references: [id])
+  generatedImages GeneratedImage[]
+
+  @@index([sceneComboId])
+  @@index([status])
+  @@map("generation_job")
+}
+
+model GeneratedImage {
+  id              String @id @default(cuid())
+  jobId           String
+  beatNumber      Int
+  imageUrl        String
+  imagePath       String
+  promptUsed      String?
+  metadata        String? // JSON metadata
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  job GenerationJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, beatNumber])
+  @@index([jobId])
+  @@map("generated_image")
+}
