@@ -1,0 +1,50 @@
+{
+  "common": {
+    "title": "角色定制工具",
+    "generate": "生成",
+    "generateAction": "生成我的角色",
+    "selectOptions": "选择选项"
+  },
+  "headwear": {
+    "label": "帽子样式",
+    "description": "选择一个或多个帽子",
+    "options": {
+      "redBow": "红色蝴蝶结",
+      "blueBow": "蓝色蝴蝶结",
+      "greenBow": "绿色蝴蝶结",
+      "pinkBow": "粉色蝴蝶结",
+      "goldBow": "金色蝴蝶结"
+    }
+  },
+  "profession": {
+    "label": "职业",
+    "description": "选择一个职业",
+    "options": {
+      "pharmacist": "药剂师",
+      "nurse": "护士",
+      "doctor": "医生",
+      "lawyer": "律师",
+      "engineer": "工程师"
+    }
+  },
+  "action": {
+    "label": "动作/场景",
+    "description": "选择一个动作或场景",
+    "options": {
+      "thinking": "思考",
+      "presenting": "展示",
+      "working": "工作",
+      "celebrating": "庆祝",
+      "learning": "学习",
+      "helping": "帮助"
+    }
+  },
+  "preview": {
+    "title": "预览",
+    "summary": "您选择的组合",
+    "headwear": "帽子: {{value}}",
+    "profession": "职业: {{value}}",
+    "action": "动作: {{value}}",
+    "noSelection": "请选择选项来预览"
+  }
+}

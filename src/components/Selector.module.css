@@ -1,0 +1,69 @@
+.selectorContainer {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 250ms ease-in-out;
+}
+
+.selectorContainer:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.selectorHeader {
+  margin-bottom: 16px;
+}
+
+.selectorTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 4px;
+}
+
+.selectorDescription {
+  font-size: 13px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.optionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .selectorContainer {
+    padding: 16px;
+  }
+
+  .optionsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+  }
+
+  .selectorTitle {
+    font-size: 16px;
+  }
+
+  .selectorDescription {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .selectorContainer {
+    padding: 12px;
+  }
+
+  .optionsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .selectorTitle {
+    font-size: 14px;
+  }
+}
