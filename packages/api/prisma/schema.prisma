@@ -7,13 +7,37 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model Product {
+  id            Int     @id @default(autoincrement())
+  name          String
+  grams         Decimal @db.Decimal(10, 2)
+  krwPrice      Decimal @db.Decimal(12, 2)
+  updatedAt     DateTime @updatedAt
+
+  calculations  CalculationCache[]
+
+  @@map("products")
+}
+
 model ExchangeRate {
-  id        Int     @id @default(autoincrement())
-  currency  String  @unique
-  rate      Float
+  currency  String  @id
+  rate      Decimal @db.Decimal(10, 6)
   updatedAt DateTime @updatedAt
 
   @@map("exchange_rates")
+}
+
+model CalculationCache {
+  id           Int     @id @default(autoincrement())
+  productId    Int
+  totalWeight  Decimal @db.Decimal(10, 2)
+  costTwd      Decimal @db.Decimal(12, 2)
+  computedAt   DateTime @default(now())
+  
+  product      Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, totalWeight])
+  @@map("calculations_cache")
 }
 
 model CrawlLog {
