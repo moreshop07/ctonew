@@ -33,6 +33,24 @@
   gap: 12px;
 }
 
+.loadingState,
+.errorState {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.errorState {
+  color: #e74c3c;
+  background-color: #fdf2f2;
+  border-radius: 8px;
+  border: 1px solid #f5c6cb;
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
   .selectorContainer {

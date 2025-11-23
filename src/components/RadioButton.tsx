@@ -8,6 +8,7 @@ interface RadioButtonProps {
   onChange: (value: string) => void
   label?: string
   disabled?: boolean
+  title?: string
 }
 
 export const RadioButton: React.FC<RadioButtonProps> = ({
@@ -17,9 +18,10 @@ export const RadioButton: React.FC<RadioButtonProps> = ({
   onChange,
   label,
   disabled = false,
+  title,
 }) => {
   return (
-    <label className={styles.container}>
+    <label className={styles.container} title={title}>
       <input
         type="radio"
         id={id}

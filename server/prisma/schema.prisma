@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Headwear {
+  id            String @id @default(cuid())
+  labelEn       String
+  labelZh       String
+  visualCue     String?
+  paletteHint   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sceneCombos SceneCombo[]
+
+  @@map("headwear")
+}
+
+model Profession {
+  id            String @id @default(cuid())
+  labelEn       String
+  labelZh       String
+  visualCue     String?
+  paletteHint   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sceneCombos SceneCombo[]
+
+  @@map("profession")
+}
+
+model ActionScene {
+  id            String @id @default(cuid())
+  labelEn       String
+  labelZh       String
+  visualCue     String?
+  paletteHint   String?
+  promptFragment String?
+  setting       String?
+  props         String?
+  mood          String?
+  motion        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sceneCombos SceneCombo[]
+
+  @@map("action_scene")
+}
+
+model SceneCombo {
+  id              String @id @default(cuid())
+  headwearId      String
+  professionId    String
+  actionSceneId   String
+  titleEn         String
+  titleZh         String
+  miniStoryEn     String?
+  miniStoryZh     String?
+  promptEn        String?
+  promptZh        String?
+  visualCue       String?
+  paletteHint     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  headwear      Headwear            @relation(fields: [headwearId], references: [id])
+  profession    Profession          @relation(fields: [professionId], references: [id])
+  actionScene   ActionScene         @relation(fields: [actionSceneId], references: [id])
+  storyBeats    SceneComboStoryBeat[]
+
+  @@unique([headwearId, professionId, actionSceneId])
+  @@map("scene_combo")
+}
+
+model SceneComboStoryBeat {
+  id          String @id @default(cuid())
+  sceneComboId String
+  beatNumber  Int
+  contentEn   String
+  contentZh   String
+  cueType     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sceneCombo SceneCombo @relation(fields: [sceneComboId], references: [id])
+
+  @@unique([sceneComboId, beatNumber])
+  @@map("scene_combo_story_beat")
+}

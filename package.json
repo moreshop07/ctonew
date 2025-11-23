@@ -8,9 +8,20 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "lint": "eslint src --ext .ts,.tsx",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "server:dev": "cd server && npm run dev",
+    "server:build": "cd server && npm run build",
+    "server:start": "cd server && npm run start",
+    "db:generate": "cd server && npm run db:generate",
+    "db:migrate": "cd server && npm run db:migrate",
+    "db:push": "cd server && npm run db:push",
+    "db:studio": "cd server && npm run db:studio",
+    "seed:scenes": "cd server && npm run seed:scenes",
+    "seed:base": "cd server && npm run seed:base",
+    "seed:all": "cd server && npm run seed:all"
   },
   "dependencies": {
+    "axios": "^1.6.2",
     "i18next": "^23.7.6",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
