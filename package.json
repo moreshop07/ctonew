@@ -1,0 +1,25 @@
+{
+  "name": "yueyue-reference-image-generator",
+  "version": "1.0.0",
+  "description": "Generate high-quality reference image of Yueyue character using AI APIs",
+  "type": "module",
+  "scripts": {
+    "generate:yueyue": "node scripts/generate-yueyue-reference.js",
+    "create-placeholder": "node scripts/create-placeholder.js",
+    "setup": "npm install && node scripts/create-placeholder.js",
+    "dev": "node scripts/generate-yueyue-reference.js"
+  },
+  "keywords": [
+    "character-design",
+    "reference-image",
+    "yueyue",
+    "dall-e",
+    "sora",
+    "ai-generation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
