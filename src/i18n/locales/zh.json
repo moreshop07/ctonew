@@ -46,5 +46,40 @@
     "profession": "职业: {{value}}",
     "action": "动作: {{value}}",
     "noSelection": "请选择选项来预览"
+  },
+  "voiceInput": {
+    "title": "语音与文本指令中心",
+    "description": "录制您的语音，手动输入指令，并附加图片进行AI处理",
+    "speechInput": "语音录制",
+    "startRecording": "开始录制",
+    "stopRecording": "停止录制",
+    "listening": "正在听...",
+    "transcriptLabel": "转录文本（可编辑）",
+    "transcriptPlaceholder": "您的语音将显示在此处。您可以在提交前进行编辑。",
+    "or": "或",
+    "manualInput": "手动文本输入",
+    "manualPlaceholder": "在此输入您的指令...",
+    "imageUpload": "图片上传（可选）",
+    "uploadPrompt": "点击上传图片",
+    "uploadHint": "支持JPG、PNG、WEBP，最大5MB",
+    "removeImage": "移除图片",
+    "submit": "提交指令",
+    "submitting": "处理中...",
+    "errors": {
+      "notSupported": "您的浏览器不支持语音识别。请使用手动输入。",
+      "speechError": "语音识别错误：{{error}}",
+      "invalidFileType": "无效的文件类型。请上传JPG、PNG或WEBP图片。",
+      "fileTooLarge": "文件过大。最大大小为5MB。",
+      "noText": "请提供语音或文本输入。",
+      "submitFailed": "提交指令失败。请重试。",
+      "unknown": "发生了意外错误。"
+    },
+    "response": {
+      "title": "后端响应",
+      "parsedCommand": "解析指令",
+      "costEstimate": "成本估算",
+      "tokens": "{{count}} 个令牌",
+      "suggestions": "建议"
+    }
   }
 }
