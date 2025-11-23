@@ -1,0 +1,85 @@
+{
+  "common": {
+    "title": "Character Customization Tool",
+    "generate": "Generate",
+    "generateAction": "Generate My Character",
+    "selectOptions": "Select Options"
+  },
+  "headwear": {
+    "label": "Headwear Styles",
+    "description": "Select one or more headwear styles",
+    "options": {
+      "redBow": "Red Bow",
+      "blueBow": "Blue Bow",
+      "greenBow": "Green Bow",
+      "pinkBow": "Pink Bow",
+      "goldBow": "Gold Bow"
+    }
+  },
+  "profession": {
+    "label": "Profession",
+    "description": "Select a profession",
+    "options": {
+      "pharmacist": "Pharmacist",
+      "nurse": "Nurse",
+      "doctor": "Doctor",
+      "lawyer": "Lawyer",
+      "engineer": "Engineer"
+    }
+  },
+  "action": {
+    "label": "Action/Scene",
+    "description": "Select an action or scene",
+    "options": {
+      "thinking": "Thinking",
+      "presenting": "Presenting",
+      "working": "Working",
+      "celebrating": "Celebrating",
+      "learning": "Learning",
+      "helping": "Helping"
+    }
+  },
+  "preview": {
+    "title": "Preview",
+    "summary": "Your Selected Combination",
+    "headwear": "Headwear: {{value}}",
+    "profession": "Profession: {{value}}",
+    "action": "Action: {{value}}",
+    "noSelection": "Please select options to preview"
+  },
+  "voiceInput": {
+    "title": "Voice & Text Command Center",
+    "description": "Record your voice, type instructions manually, and attach images for AI processing",
+    "speechInput": "Voice Recording",
+    "startRecording": "Start Recording",
+    "stopRecording": "Stop Recording",
+    "listening": "Listening...",
+    "transcriptLabel": "Transcript (Editable)",
+    "transcriptPlaceholder": "Your speech will appear here. You can edit it before submission.",
+    "or": "OR",
+    "manualInput": "Manual Text Input",
+    "manualPlaceholder": "Type your instructions here...",
+    "imageUpload": "Image Upload (Optional)",
+    "uploadPrompt": "Click to upload an image",
+    "uploadHint": "JPG, PNG, WEBP up to 5MB",
+    "removeImage": "Remove Image",
+    "submit": "Submit Command",
+    "submitting": "Processing...",
+    "errors": {
+      "notSupported": "Speech recognition is not supported in your browser. Please use manual input.",
+      "speechError": "Speech recognition error: {{error}}",
+      "invalidFileType": "Invalid file type. Please upload JPG, PNG, or WEBP images.",
+      "fileTooLarge": "File is too large. Maximum size is 5MB.",
+      "noText": "Please provide either voice or text input.",
+      "submitFailed": "Failed to submit command. Please try again.",
+      "unknown": "An unexpected error occurred."
+    },
+    "response": {
+      "title": "Backend Response",
+      "parsedCommand": "Parsed Command",
+      "costEstimate": "Cost Estimate",
+      "tokens": "{{count}} tokens",
+      "suggestions": "Suggestions"
+    }
+  }
+}

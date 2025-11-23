@@ -1,0 +1,85 @@
+{
+  "common": {
+    "title": "角色定制工具",
+    "generate": "生成",
+    "generateAction": "生成我的角色",
+    "selectOptions": "选择选项"
+  },
+  "headwear": {
+    "label": "帽子样式",
+    "description": "选择一个或多个帽子",
+    "options": {
+      "redBow": "红色蝴蝶结",
+      "blueBow": "蓝色蝴蝶结",
+      "greenBow": "绿色蝴蝶结",
+      "pinkBow": "粉色蝴蝶结",
+      "goldBow": "金色蝴蝶结"
+    }
+  },
+  "profession": {
+    "label": "职业",
+    "description": "选择一个职业",
+    "options": {
+      "pharmacist": "药剂师",
+      "nurse": "护士",
+      "doctor": "医生",
+      "lawyer": "律师",
+      "engineer": "工程师"
+    }
+  },
+  "action": {
+    "label": "动作/场景",
+    "description": "选择一个动作或场景",
+    "options": {
+      "thinking": "思考",
+      "presenting": "展示",
+      "working": "工作",
+      "celebrating": "庆祝",
+      "learning": "学习",
+      "helping": "帮助"
+    }
+  },
+  "preview": {
+    "title": "预览",
+    "summary": "您选择的组合",
+    "headwear": "帽子: {{value}}",
+    "profession": "职业: {{value}}",
+    "action": "动作: {{value}}",
+    "noSelection": "请选择选项来预览"
+  },
+  "voiceInput": {
+    "title": "语音与文本指令中心",
+    "description": "录制您的语音，手动输入指令，并附加图片进行AI处理",
+    "speechInput": "语音录制",
+    "startRecording": "开始录制",
+    "stopRecording": "停止录制",
+    "listening": "正在听...",
+    "transcriptLabel": "转录文本（可编辑）",
+    "transcriptPlaceholder": "您的语音将显示在此处。您可以在提交前进行编辑。",
+    "or": "或",
+    "manualInput": "手动文本输入",
+    "manualPlaceholder": "在此输入您的指令...",
+    "imageUpload": "图片上传（可选）",
+    "uploadPrompt": "点击上传图片",
+    "uploadHint": "支持JPG、PNG、WEBP，最大5MB",
+    "removeImage": "移除图片",
+    "submit": "提交指令",
+    "submitting": "处理中...",
+    "errors": {
+      "notSupported": "您的浏览器不支持语音识别。请使用手动输入。",
+      "speechError": "语音识别错误：{{error}}",
+      "invalidFileType": "无效的文件类型。请上传JPG、PNG或WEBP图片。",
+      "fileTooLarge": "文件过大。最大大小为5MB。",
+      "noText": "请提供语音或文本输入。",
+      "submitFailed": "提交指令失败。请重试。",
+      "unknown": "发生了意外错误。"
+    },
+    "response": {
+      "title": "后端响应",
+      "parsedCommand": "解析指令",
+      "costEstimate": "成本估算",
+      "tokens": "{{count}} 个令牌",
+      "suggestions": "建议"
+    }
+  }
+}
