@@ -1,0 +1,49 @@
+# Build stage for API
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Install pnpm
+RUN npm install -g pnpm@8.10.0
+
+# Copy workspace files
+COPY pnpm-workspace.yaml .npmrc ./
+COPY package.json pnpm-lock.yaml ./
+COPY packages/api ./packages/api
+
+# Install dependencies
+RUN pnpm install --frozen-lockfile
+
+# Build API
+RUN cd packages/api && pnpm run build
+
+# Production stage for API
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install pnpm
+RUN npm install -g pnpm@8.10.0
+
+# Copy workspace files
+COPY pnpm-workspace.yaml .npmrc package.json pnpm-lock.yaml ./
+
+# Copy built API from builder
+COPY --from=builder /app/packages/api/dist ./packages/api/dist
+COPY --from=builder /app/packages/api/package.json ./packages/api/package.json
+COPY --from=builder /app/packages/api/node_modules ./packages/api/node_modules
+COPY packages/api/prisma ./packages/api/prisma
+
+# Install production dependencies only
+RUN cd packages/api && pnpm install --prod --frozen-lockfile
+
+# Set environment
+ENV NODE_ENV=production
+ENV PORT=3000
+
+EXPOSE 3000
+
+WORKDIR /app/packages/api
+
+# Start the application
+CMD ["node", "dist/index.js"]

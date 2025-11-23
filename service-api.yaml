@@ -1,0 +1,54 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: cost-calculator-api
+  namespace: default
+  labels:
+    app: cost-calculator-api
+    version: v1
+spec:
+  template:
+    metadata:
+      labels:
+        app: cost-calculator-api
+    spec:
+      serviceAccountName: cloud-run-api-sa
+      containers:
+      - image: gcr.io/PROJECT_ID/cost-calculator-api:latest
+        name: api
+        ports:
+        - containerPort: 3000
+          name: http1
+        env:
+        - name: PORT
+          value: "3000"
+        - name: NODE_ENV
+          value: production
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: database-url
+              key: url
+        resources:
+          requests:
+            cpu: 1000m
+            memory: 512Mi
+          limits:
+            cpu: 2000m
+            memory: 1Gi
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+      timeoutSeconds: 900
+  traffic:
+  - percent: 100
+    latestRevision: true
