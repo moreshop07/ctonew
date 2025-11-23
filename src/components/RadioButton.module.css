@@ -1,0 +1,65 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border: 2px solid #ff6b9d;
+  border-radius: 50%;
+  transition: all 150ms ease-in-out;
+  flex-shrink: 0;
+}
+
+.input:checked ~ .radio {
+  border-color: #ff6b9d;
+  background-color: #ffffff;
+}
+
+.input:checked ~ .radio::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background-color: #ff6b9d;
+  border-radius: 50%;
+}
+
+.input:disabled ~ .radio {
+  background-color: #e8e8e8;
+  border-color: #d0d0d0;
+  cursor: not-allowed;
+}
+
+.container:hover .radio {
+  border-color: #2c3e50;
+}
+
+.input:disabled ~ .radio:hover {
+  border-color: #d0d0d0;
+}
+
+.label {
+  font-size: 14px;
+  color: #2c3e50;
+  transition: color 150ms ease-in-out;
+}
+
+.container:hover .label {
+  color: #2c3e50;
+}
