@@ -205,6 +205,63 @@ app.get('/api/logs', async (_req, res) => {
   }
 });
 
+// Crawler endpoint - triggered by Cloud Scheduler
+app.post('/api/crawl', async (_req: Request, res: Response) => {
+  const startTime = new Date();
+  
+  try {
+    // Log the crawl attempt
+    const logEntry = await prisma.crawlLog.create({
+      data: {
+        source: 'cloud-scheduler',
+        status: 'running',
+        message: 'Crawler started',
+      },
+    });
+
+    // TODO: Implement actual crawler logic
+    // This should fetch products from external sources and update the database
+    // For now, we'll log a placeholder message
+
+    console.log('🕷️  Crawler job triggered');
+    
+    // Update log entry with success
+    await prisma.crawlLog.update({
+      where: { id: logEntry.id },
+      data: {
+        status: 'completed',
+        message: `Crawl completed in ${Date.now() - startTime.getTime()}ms`,
+      },
+    });
+
+    res.json({
+      status: 'success',
+      message: 'Crawler job completed',
+      duration: `${Date.now() - startTime.getTime()}ms`,
+      timestamp: new Date(),
+    });
+  } catch (error) {
+    console.error('Crawler error:', error);
+    
+    // Log the error
+    await prisma.crawlLog.create({
+      data: {
+        source: 'cloud-scheduler',
+        status: 'failed',
+        message: error instanceof Error ? error.message : 'Unknown error occurred',
+      },
+    }).catch(() => {
+      // Silently fail if we can't log
+    });
+
+    res.status(500).json({
+      status: 'error',
+      error: 'Crawler job failed',
+      duration: `${Date.now() - startTime.getTime()}ms`,
+    });
+  }
+});
+
 const start = async () => {
   try {
     app.listen(PORT, () => {

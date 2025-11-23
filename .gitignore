@@ -44,3 +44,20 @@ Thumbs.db
 # Temp files
 *.tmp
 .cache/
+
+# Google Cloud
+cloud-sql-proxy
+cloud-sql-proxy.exe
+.google-cloud-credentials.json
+.gcloud/
+
+# Deployment
+*.backup
+*.dump
+migration-*.sql
+
+# Cloud Run
+.run/
+
+# Local Cloud SQL Proxy
+cloud_sql_proxy
