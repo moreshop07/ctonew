@@ -1,0 +1,34 @@
+{
+  "name": "moresie-crawler",
+  "version": "1.0.0",
+  "description": "Web crawler for moresie.1shop.tw Korean products",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "crawl": "ts-node src/cli.ts crawl",
+    "setup-db": "ts-node src/cli.ts setup-db",
+    "scheduler": "ts-node src/scheduler.ts",
+    "migrate": "ts-node src/migrations.ts up",
+    "migrate:down": "ts-node src/migrations.ts down"
+  },
+  "keywords": ["crawler", "scraper", "playwright"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "playwright": "^1.40.0",
+    "pg": "^8.11.3",
+    "dotenv": "^16.3.1",
+    "commander": "^11.1.0",
+    "pino": "^8.16.2",
+    "pino-pretty": "^10.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/pg": "^8.10.9",
+    "typescript": "^5.3.2",
+    "ts-node": "^10.9.1"
+  }
+}

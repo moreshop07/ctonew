@@ -1,0 +1,83 @@
+Moresie Crawler - File Structure
+=================================
+
+moresie-crawler/
+│
+├── 📄 Configuration & Setup
+│   ├── package.json              # Dependencies and npm scripts
+│   ├── package-lock.json         # Locked dependency versions
+│   ├── tsconfig.json             # TypeScript compiler config
+│   ├── .env.example              # Environment variable template
+│   ├── .gitignore                # Git ignore rules
+│   └── .dockerignore             # Docker ignore rules
+│
+├── 🐳 Docker & Deployment
+│   ├── Dockerfile                # Container build instructions
+│   └── docker-compose.yml        # Multi-container orchestration
+│
+├── 📚 Documentation (7 files)
+│   ├── README.md                 # Main documentation
+│   ├── QUICKSTART.md             # 5-minute quick start
+│   ├── ARCHITECTURE.md           # System architecture
+│   ├── DEPLOYMENT.md             # Deployment guide
+│   ├── IMPLEMENTATION_SUMMARY.md # Implementation details
+│   ├── CHANGELOG.md              # Version history
+│   ├── PROJECT_SUMMARY.md        # Project overview
+│   └── FILE_STRUCTURE.txt        # This file
+│
+├── 💻 Source Code (src/)
+│   ├── config.ts                 # Configuration management
+│   ├── logger.ts                 # Logging setup (Pino)
+│   ├── database.ts               # PostgreSQL integration
+│   ├── crawler.ts                # Web scraping logic
+│   ├── cli.ts                    # Command-line interface
+│   ├── index.ts                  # Main entry point
+│   ├── scheduler.ts              # Scheduled jobs
+│   ├── health.ts                 # Health check utility
+│   └── migrations.ts             # Database migrations
+│
+├── 📝 Examples & Tests
+│   ├── examples/
+│   │   └── usage.ts              # Programmatic usage example
+│   └── test/
+│       └── test-crawler.ts       # Test utilities
+│
+├── 🛠️ Scripts & Utilities
+│   └── scripts/
+│       ├── check-products.sql    # SQL query examples
+│       └── verify-setup.sh       # Setup verification script
+│
+└── 📦 Generated (not in git)
+    ├── node_modules/             # NPM packages
+    ├── dist/                     # Compiled JavaScript
+    └── .env                      # Local environment config
+
+Key Commands
+============
+npm install                       # Install dependencies
+npm run build                     # Compile TypeScript
+npm run setup-db                  # Initialize database
+npm run crawl                     # Run crawler
+npm run scheduler                 # Continuous scheduling
+npm run migrate                   # Run migrations
+npx ts-node src/cli.ts --help    # CLI help
+./scripts/verify-setup.sh        # Verify setup
+
+Statistics
+==========
+Source Files:        9 TypeScript files
+Documentation:       7 Markdown files
+Configuration:       6 config files
+Examples/Scripts:    4 files
+Total:              27 files (excluding node_modules, dist)
+
+Technologies
+============
+✓ Node.js 18+
+✓ TypeScript 5.3+
+✓ Playwright (Chromium)
+✓ Cheerio 1.0
+✓ PostgreSQL
+✓ Pino (logging)
+✓ Commander.js (CLI)
+✓ Docker & Docker Compose
