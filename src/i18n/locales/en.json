@@ -1,0 +1,50 @@
+{
+  "common": {
+    "title": "Character Customization Tool",
+    "generate": "Generate",
+    "generateAction": "Generate My Character",
+    "selectOptions": "Select Options"
+  },
+  "headwear": {
+    "label": "Headwear Styles",
+    "description": "Select one or more headwear styles",
+    "options": {
+      "redBow": "Red Bow",
+      "blueBow": "Blue Bow",
+      "greenBow": "Green Bow",
+      "pinkBow": "Pink Bow",
+      "goldBow": "Gold Bow"
+    }
+  },
+  "profession": {
+    "label": "Profession",
+    "description": "Select a profession",
+    "options": {
+      "pharmacist": "Pharmacist",
+      "nurse": "Nurse",
+      "doctor": "Doctor",
+      "lawyer": "Lawyer",
+      "engineer": "Engineer"
+    }
+  },
+  "action": {
+    "label": "Action/Scene",
+    "description": "Select an action or scene",
+    "options": {
+      "thinking": "Thinking",
+      "presenting": "Presenting",
+      "working": "Working",
+      "celebrating": "Celebrating",
+      "learning": "Learning",
+      "helping": "Helping"
+    }
+  },
+  "preview": {
+    "title": "Preview",
+    "summary": "Your Selected Combination",
+    "headwear": "Headwear: {{value}}",
+    "profession": "Profession: {{value}}",
+    "action": "Action: {{value}}",
+    "noSelection": "Please select options to preview"
+  }
+}
