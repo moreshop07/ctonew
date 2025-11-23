@@ -11,6 +11,18 @@ export default defineConfig({
         target: 'http://localhost:3000',
         changeOrigin: true,
       },
+      '/products': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+      },
+      '/calculate': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+      },
+      '/exchange-rates': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+      },
     },
   },
 });
