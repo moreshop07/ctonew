@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ExchangeRate {
+  id        Int     @id @default(autoincrement())
+  currency  String  @unique
+  rate      Float
+  updatedAt DateTime @updatedAt
+
+  @@map("exchange_rates")
+}
+
+model CrawlLog {
+  id        Int     @id @default(autoincrement())
+  source    String
+  status    String
+  message   String?
+  createdAt DateTime @default(now())
+
+  @@map("crawl_logs")
+}
