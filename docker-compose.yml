@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: moresie
+      POSTGRES_PASSWORD: moresie123
+      POSTGRES_DB: moresie_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moresie"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  crawler:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://moresie:moresie123@postgres:5432/moresie_db
+      LOG_LEVEL: info
+      CRAWL_DELAY_MS: 2000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: sh -c "npm run setup-db && npm run crawl"
+
+volumes:
+  postgres_data:
