@@ -61,3 +61,7 @@ migration-*.sql
 
 # Local Cloud SQL Proxy
 cloud_sql_proxy
+
+# Vitest config build artifacts
+vitest.config.d.ts*
+vitest.config.js*

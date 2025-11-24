@@ -31,11 +31,10 @@ COPY pnpm-workspace.yaml .npmrc package.json pnpm-lock.yaml ./
 # Copy built API from builder
 COPY --from=builder /app/packages/api/dist ./packages/api/dist
 COPY --from=builder /app/packages/api/package.json ./packages/api/package.json
-COPY --from=builder /app/packages/api/node_modules ./packages/api/node_modules
 COPY packages/api/prisma ./packages/api/prisma
 
 # Install production dependencies only
-RUN cd packages/api && pnpm install --prod --frozen-lockfile
+RUN cd packages/api && npm install --production
 
 # Set environment
 ENV NODE_ENV=production

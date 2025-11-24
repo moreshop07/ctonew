@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import request from 'supertest';
 import { app, prisma } from './index';
-import { Decimal } from '@prisma/client';
+import { Decimal } from 'decimal.js';
 
 describe('Cost Calc API', () => {
   beforeAll(async () => {
