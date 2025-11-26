@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id            Int     @id @default(autoincrement())
+  name          String
+  grams         Decimal @db.Decimal(10, 2)
+  krwPrice      Decimal @db.Decimal(12, 2)
+  updatedAt     DateTime @updatedAt
+
+  calculations  CalculationCache[]
+
+  @@map("products")
+}
+
+model ExchangeRate {
+  currency  String  @id
+  rate      Decimal @db.Decimal(10, 6)
+  updatedAt DateTime @updatedAt
+
+  @@map("exchange_rates")
+}
+
+model CalculationCache {
+  id           Int     @id @default(autoincrement())
+  productId    Int
+  totalWeight  Decimal @db.Decimal(10, 2)
+  costTwd      Decimal @db.Decimal(12, 2)
+  computedAt   DateTime @default(now())
+  
+  product      Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, totalWeight])
+  @@map("calculations_cache")
+}
+
+model CrawlLog {
+  id        Int     @id @default(autoincrement())
+  source    String
+  status    String
+  message   String?
+  createdAt DateTime @default(now())
+
+  @@map("crawl_logs")
+}
