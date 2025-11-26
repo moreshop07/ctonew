@@ -166,7 +166,8 @@ function App() {
   };
 
   const totalUnits = selectedProducts.reduce((sum, sp) => sum + sp.quantity, 0);
-  const perUnitCost = calculationResult && totalUnits > 0 ? calculationResult.finalTwd / totalUnits : 0;
+  const perUnitCost =
+    calculationResult && totalUnits > 0 ? calculationResult.finalTwd / totalUnits : 0;
 
   return (
     <div className="container">
@@ -194,7 +195,11 @@ function App() {
           {searchResults.length > 0 && (
             <div className="search-results">
               {searchResults.map((product) => (
-                <div key={product.id} className="search-result-item" onClick={() => addProduct(product)}>
+                <div
+                  key={product.id}
+                  className="search-result-item"
+                  onClick={() => addProduct(product)}
+                >
                   <div className="product-info">
                     <strong>{product.name}</strong>
                     <span className="product-meta">ID: {product.id}</span>
@@ -287,7 +292,10 @@ function App() {
                 <tbody>
                   <tr>
                     <td>Total Weight</td>
-                    <td>{calculationResult.totalGrams.toLocaleString()}g ({(calculationResult.totalGrams / 1000).toFixed(2)}kg)</td>
+                    <td>
+                      {calculationResult.totalGrams.toLocaleString()}g (
+                      {(calculationResult.totalGrams / 1000).toFixed(2)}kg)
+                    </td>
                   </tr>
                   <tr>
                     <td>KRW Cost (Products)</td>
@@ -302,18 +310,26 @@ function App() {
                     <td>NT${calculationResult.averageCostTwd.toFixed(2)}</td>
                   </tr>
                   <tr className="highlight">
-                    <td><strong>Total (TWD)</strong></td>
-                    <td><strong>NT${calculationResult.finalTwd.toFixed(2)}</strong></td>
+                    <td>
+                      <strong>Total (TWD)</strong>
+                    </td>
+                    <td>
+                      <strong>NT${calculationResult.finalTwd.toFixed(2)}</strong>
+                    </td>
                   </tr>
                   <tr className="highlight">
-                    <td><strong>Per-Unit Cost (TWD)</strong></td>
-                    <td><strong>NT${perUnitCost.toFixed(2)} / unit</strong></td>
+                    <td>
+                      <strong>Per-Unit Cost (TWD)</strong>
+                    </td>
+                    <td>
+                      <strong>NT${perUnitCost.toFixed(2)} / unit</strong>
+                    </td>
                   </tr>
                 </tbody>
               </table>
               <div className="rate-info">
                 <small>
-                  Current rates: KRW/TWD = {calculationResult.exchangeRates.krw.toFixed(6)} | 
+                  Current rates: KRW/TWD = {calculationResult.exchangeRates.krw.toFixed(6)} |
                   CNY/TWD = {calculationResult.exchangeRates.cny.toFixed(6)}
                 </small>
               </div>

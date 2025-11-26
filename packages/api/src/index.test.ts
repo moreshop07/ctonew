@@ -81,9 +81,7 @@ describe('Cost Calc API', () => {
 
   describe('POST /exchange-rates', () => {
     it('should update KRW exchange rate', async () => {
-      const response = await request(app)
-        .post('/exchange-rates')
-        .send({ krw: 200.5 });
+      const response = await request(app).post('/exchange-rates').send({ krw: 200.5 });
 
       expect(response.status).toBe(200);
       expect(response.body.message).toBe('Exchange rates updated and cache cleared');
@@ -96,9 +94,7 @@ describe('Cost Calc API', () => {
     });
 
     it('should update CNY exchange rate', async () => {
-      const response = await request(app)
-        .post('/exchange-rates')
-        .send({ cny: 6.5 });
+      const response = await request(app).post('/exchange-rates').send({ cny: 6.5 });
 
       expect(response.status).toBe(200);
 
@@ -110,9 +106,7 @@ describe('Cost Calc API', () => {
     });
 
     it('should update both KRW and CNY rates', async () => {
-      const response = await request(app)
-        .post('/exchange-rates')
-        .send({ krw: 210.0, cny: 7.0 });
+      const response = await request(app).post('/exchange-rates').send({ krw: 210.0, cny: 7.0 });
 
       expect(response.status).toBe(200);
       expect(response.body.rates).toHaveLength(2);
@@ -128,9 +122,7 @@ describe('Cost Calc API', () => {
         },
       });
 
-      const response = await request(app)
-        .post('/exchange-rates')
-        .send({ krw: 220.0 });
+      const response = await request(app).post('/exchange-rates').send({ krw: 220.0 });
 
       expect(response.status).toBe(200);
 
@@ -409,9 +401,7 @@ describe('Cost Calc API', () => {
         });
 
       // Update exchange rate
-      await request(app)
-        .post('/exchange-rates')
-        .send({ krw: 400.0 });
+      await request(app).post('/exchange-rates').send({ krw: 400.0 });
 
       // Recalculate with new rate
       const calc2 = await request(app)
@@ -428,9 +418,7 @@ describe('Cost Calc API', () => {
 
     it('should maintain calculation structure after rate update', async () => {
       // Update exchange rate
-      const rateUpdate = await request(app)
-        .post('/exchange-rates')
-        .send({ krw: 250.0, cny: 6.0 });
+      const rateUpdate = await request(app).post('/exchange-rates').send({ krw: 250.0, cny: 6.0 });
 
       expect(rateUpdate.status).toBe(200);
 
